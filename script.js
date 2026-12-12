@@ -114,24 +114,37 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// Essay cards: every card gets the same height (the tallest card's) and the same square
+// picture pinned to its right edge at full height. The picture's width is reserved beside
+// the text, which changes how titles wrap and so the heights, so settle it over a few
+// passes. Mobile shows the picture as a banner instead.
 document.addEventListener('DOMContentLoaded', () => {
-  const cards = document.querySelectorAll('[data-essay-card]');
+  const cards = [...document.querySelectorAll('[data-essay-card]')];
   if (!cards.length) return;
   const desktop = window.matchMedia('(min-width: 701px)');
 
   function fit() {
-    for (const card of cards) {
-      if (!desktop.matches) {
+    if (!desktop.matches) {
+      for (const card of cards) {
         card.style.removeProperty('--essay-img');
-        continue;
+        card.style.minHeight = '';
       }
-      for (let pass = 0; pass < 4; pass++) {
-        const size = Math.min(card.offsetHeight, card.clientWidth * 0.45);
-        const current = parseFloat(card.style.getPropertyValue('--essay-img')) || 0;
-        if (Math.abs(size - current) < 1) break;
+      return;
+    }
+    const cap = cards[0].clientWidth * 0.5; // keep at least half the card for text
+    let size = parseFloat(cards[0].style.getPropertyValue('--essay-img')) || 180;
+    let tallest = 0;
+    for (let pass = 0; pass < 6; pass++) {
+      for (const card of cards) {
+        card.style.minHeight = '';
         card.style.setProperty('--essay-img', `${size}px`);
       }
+      tallest = Math.max(...cards.map((card) => card.offsetHeight));
+      const next = Math.min(tallest, cap);
+      if (Math.abs(next - size) < 1) break;
+      size = next;
     }
+    for (const card of cards) card.style.minHeight = `${tallest}px`;
   }
 
   fit();
