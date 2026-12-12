@@ -12,6 +12,7 @@
     "tailwindcss": "4.1.18",
     "topojson-client": "^3.1.0",
     "topojson-simplify": "^3.0.3",
+    "us-atlas": "^3.0.1",
     "world-atlas": "^2.0.2"
   }
 }

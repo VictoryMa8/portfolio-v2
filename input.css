@@ -148,8 +148,20 @@ a:not([class*="hover:text-"]):hover { color: var(--gold); }
   .reveal-armed > article { opacity: 1; transform: none; }
 }
 
-/* About-page travel map: travel-map.js inlines assets/world-map.svg into #travel-map. */
+/* About-page travel map: travel-map.js inlines assets/world-map.svg or assets/us-map.svg
+   into #travel-map. The box is sized to the map before it loads (ratios are the SVGs'
+   viewBoxes), so the page doesn't jump when it arrives or when a reload restores scroll. */
+#travel-map { aspect-ratio: 960 / 429; }
+#travel-map[data-map='us'] { aspect-ratio: 960 / 562; }
 #travel-map svg { display: block; width: 100%; height: auto; }
+/* World / United States switch above the map: the current view reads like an active link. */
+.travel-switch {
+  display: inline-flex; min-height: 32px; align-items: center; background: transparent;
+  color: var(--muted); text-decoration: underline; text-decoration-color: transparent;
+  text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color 150ms ease;
+}
+.travel-switch:hover { color: var(--gold); }
+.travel-switch[aria-pressed='true'] { color: var(--accent); text-decoration-color: currentColor; cursor: default; }
 #travel-map .land { fill: var(--panel); }
 /* Country shapes only show once visited; the land underneath has no borders. */
 #travel-map path[data-name]:not(.is-visited) { visibility: hidden; }

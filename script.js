@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Cards that arrive together (e.g. on page load) come in one after another.
         reveal(entry.target, step++ * 90);
       }
-    }, { rootMargin: '0px 0px -10% 0px' });
+    }); // fires as soon as any part of a card is on screen, so cards peeking in at the bottom show
 
     list.classList.add('reveal-armed');
     cards.forEach((card) => observer.observe(card));
