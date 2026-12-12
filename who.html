@@ -23,6 +23,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
   <link rel="manifest" href="./site.webmanifest">
   <script src="./script.js"></script>
+  <script src="./travel-map.js" defer></script>
 </head>
 
 <body class="bg-canvas font-mono text-[16px] text-ink">
@@ -54,26 +55,16 @@
       </h1>
     </div>
     <div>
-      <p class="my-6">Jr. Software Engineer at Najaxa Software 👨‍💻</p>
       <p class="my-6">
-        I recently graduated from St. Olaf College in May 2026 👨‍🎓 🦁
-      </p>
-      <p class="my-6">
-        I have a Bachelor of Arts in Computer Science and History with a
-        concentration in Statistics and Data Science 💻 💼 📊
-      </p>
-      <p class="my-6">
-        When I'm not coding... hmm.. I'm probably weightlifting, playing World
-        of Warcraft, jogging, relaxing with my cat, making a food review,
-        watching a film, mealprepping, or reading!
+        When I'm not coding... hmm.. I'm probably weightlifting, watching a film, catching up with friends, playing with my cat, jogging, trying a new resturant, or visiting exciting places!
       </p>
       <div class="flex flex-wrap gap-x-[18px] gap-y-2 text-[14px]">
         <a class="inline-flex min-h-8 items-center" href="blog.html">read my blog →</a><a
           class="inline-flex min-h-8 items-center" href="./vma-resume-sep-10.pdf" target="_blank">resume ↗</a>
       </div>
-      <figure class="mt-10 max-w-[380px]">
-        <img class="border-4 border-rule" src="./watermelon.jpg" alt="Victory holding a watermelon" />
-      </figure>
+      <section class="mt-10" aria-label="Countries I've been to">
+        <div id="travel-map" class="relative"></div>
+      </section>
     </div>
   </main>
   <footer

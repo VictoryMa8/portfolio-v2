@@ -132,3 +132,19 @@ a:not([class*="hover:text-"]):hover { color: var(--gold); }
 @media print {
   .reveal-armed > article { opacity: 1; transform: none; }
 }
+
+/* About-page travel map: travel-map.js inlines assets/world-map.svg into #travel-map. */
+#travel-map svg { display: block; width: 100%; height: auto; }
+#travel-map .land { fill: var(--panel); }
+/* Country shapes only show once visited; the land underneath has no borders. */
+#travel-map path[data-name]:not(.is-visited) { visibility: hidden; }
+#travel-map .is-visited { fill: var(--accent); stroke: var(--bg); stroke-width: 0.8; stroke-linejoin: round; cursor: pointer; transition: fill 150ms ease; outline: none; }
+#travel-map .travel-dot { stroke: var(--bg); stroke-width: 1; }
+#travel-map .is-visited:hover, #travel-map .is-visited:focus-visible, #travel-map .is-visited.is-active { fill: var(--gold); }
+.travel-tooltip {
+  position: absolute; z-index: 10; max-width: 240px; pointer-events: none;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 10px 12px; border: 1px solid var(--border); background: var(--bg);
+  font-size: 12px; line-height: 1.5; color: var(--muted);
+}
+.travel-tooltip strong { color: var(--text); font-weight: 500; }
