@@ -51,3 +51,63 @@
     }
   });
 })();
+
+
+// My Journey timeline: draw the line and reveal entries as the reader scrolls.
+document.addEventListener('DOMContentLoaded', () => {
+  const list = document.querySelector('[data-timeline]');
+  if (!list || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const items = [...list.children];
+  const TIP = 0.7; // the line's leading edge sits 70% of the way down the viewport
+
+  // Cheap enough (one rect read, a few class toggles) to run straight from scroll events.
+  function update() {
+    const rect = list.getBoundingClientRect();
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const tip = atBottom ? Infinity : window.innerHeight * TIP - rect.top;
+    const progress = Math.min(Math.max(tip / rect.height, 0), 1);
+    list.style.setProperty('--timeline-progress', progress);
+    for (const item of items) {
+      // Reveal once the line reaches the item's marker; stay revealed after that.
+      if (item.offsetTop + 10 <= tip) item.classList.add('is-revealed');
+    }
+  }
+
+  list.classList.add('timeline-armed');
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+});
+
+
+// Card lists (projects, essays, blog): fade each card in as it scrolls into view.
+document.addEventListener('DOMContentLoaded', () => {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  for (const list of document.querySelectorAll('[data-reveal]')) {
+    const cards = [...list.querySelectorAll(':scope > article')];
+
+    function reveal(card, delay) {
+      if (card.classList.contains('is-revealed')) return;
+      card.style.transitionDelay = `${delay}ms`;
+      card.classList.add('is-revealed');
+      observer.unobserve(card);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      let step = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        // A fast scroll or jump link can skip right past cards; reveal anything above too.
+        cards.slice(0, cards.indexOf(entry.target)).forEach((card) => reveal(card, 0));
+        // Cards that arrive together (e.g. on page load) come in one after another.
+        reveal(entry.target, step++ * 90);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' });
+
+    list.classList.add('reveal-armed');
+    cards.forEach((card) => observer.observe(card));
+  }
+});

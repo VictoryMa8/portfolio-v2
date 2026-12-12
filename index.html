@@ -48,7 +48,7 @@
   <script src="./script.js"></script>
 </head>
 
-<body class="bg-canvas font-mono text-[16px] text-ink">
+<body class="overflow-x-clip bg-canvas font-mono text-[16px] text-ink">
   <header
     class="mx-auto w-full px-6 flex max-w-[820px] flex-wrap items-center gap-x-6 gap-y-4 pt-[34px] max-desktop:gap-2 max-desktop:pt-[22px] print:hidden">
     <a class="whitespace-nowrap text-base text-ink no-underline hover:underline"
@@ -75,7 +75,7 @@
       <div
         class="flex w-full flex-col items-center gap-6 desktop:flex-row desktop:justify-center desktop:gap-8 lg:gap-10">
         <div
-          class="relative isolate flex w-[min(calc(100%-10px),600px)] desktop:w-auto desktop:max-w-[740px] desktop:flex-1 items-center gap-6 border border-[#86b87d] bg-[#215436] p-[30px] lg:p-10 text-[#f4f5df] after:absolute after:inset-[10px_-10px_-10px_10px] after:-z-2 after:border after:border-gold after:content-[''] before:absolute before:inset-0 before:-z-1 before:bg-[#215436] before:content-[''] max-desktop:flex-col max-desktop:items-start max-desktop:gap-4 max-desktop:p-6">
+          class="motion-safe:animate-hero-in relative isolate flex w-[min(calc(100%-10px),600px)] desktop:w-auto desktop:max-w-[740px] desktop:flex-1 items-center gap-6 border border-[#86b87d] bg-[#215436] p-[30px] lg:p-10 text-[#f4f5df] after:absolute after:inset-[10px_-10px_-10px_10px] after:-z-2 after:border after:border-gold after:content-[''] before:absolute before:inset-0 before:-z-1 before:bg-[#215436] before:content-[''] max-desktop:flex-col max-desktop:items-start max-desktop:gap-4 max-desktop:p-6">
           <img
             class="h-[200px] w-[120px] lg:h-[250px] lg:w-[150px] shrink-0 border border-[#b9d296] object-cover max-desktop:h-[180px] max-desktop:w-[140px]"
             src="./me-360.webp" srcset="./me-240.webp 240w, ./me-360.webp 360w, ./me-480.webp 480w"
@@ -87,64 +87,65 @@
               id="intro-title">Hello, I'm Victory</h1>
             <p class="text-sm lg:text-base">
               Jr. Software Engineer at<br />
-              <a class="text-[#e3edb8]" href="https://najaxasoftware.com" target="_blank">Najaxa
+              <a class="text-[#e3edb8] transition-colors hover:text-[#e5c783]" href="https://najaxasoftware.com" target="_blank">Najaxa
                 Software ↗</a>
             </p>
             <p class="mt-4 text-[#d0e5c8] text-sm lg:text-base">
-              B.A. in Computer Science & History<br />St. Olaf College
+              B.A. in Computer Science & History<br />St. Olaf College '26
             </p>
             <div class="flex flex-wrap gap-y-2 text-[14px] mt-[14px] gap-x-[14px]">
-              <a class="inline-flex min-h-8 items-center text-[#e3edb8]" href="projects.html">projects</a>
-              <a class="inline-flex min-h-8 items-center text-[#e3edb8]" href="https://github.com/VictoryMa8"
+              <a class="inline-flex min-h-8 items-center text-[#e3edb8] transition-colors hover:text-[#e5c783]" href="projects.html">projects</a>
+              <a class="inline-flex min-h-8 items-center text-[#e3edb8] transition-colors hover:text-[#e5c783]" href="https://github.com/VictoryMa8"
                 target="_blank">github ↗</a>
-              <a class="inline-flex min-h-8 items-center text-[#e3edb8]"
+              <a class="inline-flex min-h-8 items-center text-[#e3edb8] transition-colors hover:text-[#e5c783]"
                 href="https://www.linkedin.com/in/victory-ma-724942256/" target="_blank">linkedin ↗</a>
-              <a class="inline-flex min-h-8 items-center text-[#e3edb8]" href="./vma-resume-sep-10.pdf"
+              <a class="inline-flex min-h-8 items-center text-[#e3edb8] transition-colors hover:text-[#e5c783]" href="./vma-resume-sep-10.pdf"
                 target="_blank">resume ↗</a>
             </div>
           </div>
         </div>
-        <div class="w-[220px] shrink-0 max-desktop:mt-8 desktop:w-[clamp(160px,28vw,360px)]">
+        <div class="motion-safe:animate-fade-in [--delay:0.2s] w-[220px] shrink-0 max-desktop:mt-8 desktop:w-[clamp(160px,28vw,360px)]">
           <img class="w-full" src="assets/ascii-rose.svg" alt="ASCII rose with red petals and green leaves" />
         </div>
       </div>
       <ul class="mt-14 flex flex-wrap justify-center gap-x-[22px] gap-y-4 max-desktop:gap-x-4">
-        <li class="flex items-center gap-2 text-xs text-gold">
+        <li class="motion-safe:animate-slide-in-right flex items-center gap-2 text-xs text-gold [--delay:0.4s]">
           <img class="h-[30px] w-[30px] object-contain" src="./csharp.webp" alt="" width="26" height="26" />
           <span>C#</span>
         </li>
-        <li class="flex items-center gap-2 text-xs text-gold">
+        <li class="motion-safe:animate-slide-in-right flex items-center gap-2 text-xs text-gold [--delay:0.5s]">
           <img class="h-[30px] w-[30px] object-contain" src="./aspnet.svg" alt="" width="26" height="26" />
           <span>ASP.NET</span>
         </li>
-        <li class="flex items-center gap-2 text-xs text-gold">
+        <li class="motion-safe:animate-slide-in-right flex items-center gap-2 text-xs text-gold [--delay:0.6s]">
           <img class="h-[30px] w-[30px] object-contain" src="./vue.webp" alt="" width="26" height="26" />
           <span>Vue</span>
         </li>
-        <li class="flex items-center gap-2 text-xs text-gold">
+        <li class="motion-safe:animate-slide-in-right flex items-center gap-2 text-xs text-gold [--delay:0.7s]">
           <img class="h-[30px] w-[30px] object-contain" src="./postgres-logo.png" alt="" width="26" height="26" />
-          <span>PostgreSQL</span>
+          <span>SQL</span>
         </li>
-        <li class="flex items-center gap-2 text-xs text-gold">
-          <img class="h-[30px] w-[30px] object-contain" src="./tailwind-logo.png" alt="" width="26" height="26" />
-          <span>Tailwind CSS</span>
+        <li class="motion-safe:animate-slide-in-right flex items-center gap-2 text-xs text-gold [--delay:0.8s]">
+          <img class="h-[30px] w-[30px] object-contain light:hidden" src="./aws-logo2.png" alt="" width="26" height="26" />
+          <img class="h-[30px] w-[30px] object-contain hidden light:block" src="./aws-logo1.png" alt="" width="26" height="26" />
+          <span>AWS</span>
         </li>
       </ul>
     </section>
-    <section class="mx-auto w-full max-w-[672px] border-t border-rule pt-12 pb-16 max-desktop:pt-10 max-desktop:pb-12"
+    <section class="mx-auto w-full max-w-[672px] lg:max-w-[920px] border-t border-rule pt-12 pb-16 max-desktop:pt-10 max-desktop:pb-12"
       id="journey">
       <h2 class="font-display text-[38px] font-medium text-accent max-desktop:text-[34px]"
         id="journey-title">My Journey</h2>
-      <ol class="mt-10 ml-2 border-l border-accent pl-[28px] max-desktop:pl-[22px]">
+      <ol class="relative mt-10 ml-2 border-l border-accent pl-[28px] max-desktop:pl-[22px]" data-timeline>
         <li
-          class="relative pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
-          <time class="text-xs text-muted">Present</time>
-          <h3 class="text-[18px] font-medium mt-[6px] mb-4">
+          class="relative grid grid-cols-[1fr_auto] desktop:grid-rows-[auto_auto_1fr] desktop:gap-x-8 lg:gap-x-10 pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
+          <time class="col-start-1 row-start-1 text-[18px] text-muted">Present</time>
+          <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             <a class="no-underline hover:underline" href="https://najaxasoftware.com" target="_blank">Jr. Software
               Engineer
             </a>
           </h3>
-          <p class="text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
             In July, I started working as a Junior Software Engineer for
             Najaxa Software. There, I've been supporting the development
             of the team's flagship staffing solution named Najaxa Middle
@@ -156,17 +157,20 @@
             I've been working with. I'm excited to see what lies
             ahead!
           </p>
+          <img
+            class="col-span-2 row-start-4 mt-4 h-auto w-full max-w-[280px] border-4 border-rule desktop:col-span-1 desktop:col-start-2 desktop:row-start-1 desktop:row-span-3 desktop:mt-0 desktop:w-44 lg:w-64"
+            src="./journey-present.webp" alt="Victory with the team at Najaxa Software" width="560" height="374" loading="lazy" />
         </li>
         <li
-          class="relative pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
-          <time class="text-xs text-muted">2026</time>
-          <h3 class="text-[18px] font-medium mt-[6px] mb-4">
+          class="relative grid grid-cols-[1fr_auto] desktop:grid-rows-[auto_auto_1fr] desktop:gap-x-8 lg:gap-x-10 pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
+          <time class="col-start-1 row-start-1 text-[18px] text-muted">2026</time>
+          <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             <a class="no-underline hover:underline" href="https://www.projectfriendshipmentoring.org/"
               target="_blank">App Developer,
             </a>
             Teaching Assistant, & Graduate
           </h3>
-          <p class="text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
             During my last year of college, I worked as an App Developer for
             <a href="https://www.projectfriendshipmentoring.org/" target="_blank">Project Friendship</a>, a local
             non-profit organization. There, I sharpened my backend
@@ -182,11 +186,14 @@
             and History, along with a concentration in Statistics and Data
             Science.
           </p>
+          <img
+            class="col-span-2 row-start-4 mt-4 h-auto w-full max-w-[280px] border-4 border-rule desktop:col-span-1 desktop:col-start-2 desktop:row-start-1 desktop:row-span-3 desktop:mt-0 desktop:w-44 lg:w-64"
+            src="./journey-2026.webp" alt="Victory at St. Olaf College graduation, holding flowers" width="520" height="650" loading="lazy" />
         </li>
         <li
-          class="relative pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
-          <time class="text-xs text-muted">2025</time>
-          <h3 class="text-[18px] font-medium mt-[6px] mb-4">
+          class="relative grid grid-cols-[1fr_auto] desktop:grid-rows-[auto_auto_1fr] desktop:gap-x-8 lg:gap-x-10 pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
+          <time class="col-start-1 row-start-1 text-[18px] text-muted">2025</time>
+          <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             <a class="no-underline hover:underline" href="https://wp.stolaf.edu/pipercenter/ole-cup/"
               target="_blank">Ole Cup Success</a>
             & Started
@@ -194,7 +201,7 @@
               href="https://www.linkedin.com/posts/victory-ma-724942256_im-excited-to-announce-that-ill-be-joining-activity-7320237655403741185-f_WR?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAD8koYwB3nEPEmVlPmMq4FWCpzJ87lK0gMw"
               target="_blank">Software Engineer Internship</a>
           </h3>
-          <p class="text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
             In the spring, I completed courses on data science, statistical
             learning, and machine learning. My team also won the People's
             Choice Award at St. Olaf College's Ole Cup 2025! I helped
@@ -206,115 +213,153 @@
             Software Engineer intern and continued working on personal
             projects.
           </p>
+          <img
+            class="col-span-2 row-start-4 mt-4 h-auto w-full max-w-[280px] border-4 border-rule desktop:col-span-1 desktop:col-start-2 desktop:row-start-1 desktop:row-span-3 desktop:mt-0 desktop:w-44 lg:w-64"
+            src="./journey-2025.webp" alt="Victory holding a &quot;From Passion to Profit&quot; sign at the Ole Cup" width="560" height="700" loading="lazy" />
         </li>
         <li
-          class="relative pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
-          <time class="text-xs text-muted">2024</time>
-          <h3 class="text-[18px] font-medium mt-[6px] mb-4">
+          class="relative grid grid-cols-[1fr_auto] desktop:grid-rows-[auto_auto_1fr] desktop:gap-x-8 lg:gap-x-10 pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
+          <time class="col-start-1 row-start-1 text-[18px] text-muted">2024</time>
+          <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             Worked for the
             <a class="no-underline hover:underline" href="https://wp.stolaf.edu/mscs" target="_blank">MSCS
               Department</a>
           </h3>
-          <p class="text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
             I worked under a professor teaching an introductory statistics
             course, and continued completing personal projects and
             certifications. I completed courses on ethics in software design,
             statistics, hardware design, and analyzing algorithms.
           </p>
+          <img
+            class="col-span-2 row-start-4 mt-4 h-auto w-full max-w-[280px] border-4 border-rule desktop:col-span-1 desktop:col-start-2 desktop:row-start-1 desktop:row-span-3 desktop:mt-0 desktop:w-44 lg:w-64"
+            src="./journey-2024.webp" alt="Victory smiling beside an emu" width="560" height="747" loading="lazy" />
         </li>
         <li
-          class="relative pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
-          <time class="text-xs text-muted">2023</time>
-          <h3 class="text-[18px] font-medium mt-[6px] mb-4">
+          class="relative grid grid-cols-[1fr_auto] desktop:grid-rows-[auto_auto_1fr] desktop:gap-x-8 lg:gap-x-10 pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
+          <time class="col-start-1 row-start-1 text-[18px] text-muted">2023</time>
+          <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             Worked Toward & Received
             <a class="no-underline hover:underline"
               href="https://www.linkedin.com/in/victory-ma-724942256/details/certifications/"
               target="_blank">Certifications</a>
           </h3>
-          <p class="text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
             Outside of class, I worked towards completing various projects and
             certifications, mostly pertaining to frontend and backend web
             development. I also completed courses on data structures in C++
             and software design.
           </p>
+          <img
+            class="col-span-2 row-start-4 mt-4 h-auto w-full max-w-[280px] border-4 border-rule desktop:col-span-1 desktop:col-start-2 desktop:row-start-1 desktop:row-span-3 desktop:mt-0 desktop:w-44 lg:w-64"
+            src="./journey-2023.webp" alt="Victory sitting in a carved stone temple doorway" width="560" height="747" loading="lazy" />
         </li>
         <li
-          class="relative pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
-          <time class="text-xs text-muted">2022</time>
-          <h3 class="text-[18px] font-medium mt-[6px] mb-4">
+          class="relative grid grid-cols-[1fr_auto] desktop:grid-rows-[auto_auto_1fr] desktop:gap-x-8 lg:gap-x-10 pb-10 last:pb-0 before:absolute before:top-[10px] before:left-[-32px] before:h-[8px] before:w-[8px] before:bg-gold before:outline-[6px] before:outline-canvas before:content-[''] max-desktop:before:left-[-26px]">
+          <time class="col-start-1 row-start-1 text-[18px] text-muted">2022</time>
+          <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             Enrolled at
             <a class="no-underline hover:underline" href="https://wp.stolaf.edu" target="_blank">St. Olaf College</a>
           </h3>
-          <p class="text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
             After much deliberation, I decided to take myself to Northfield,
             Minnesota and pursue a Bachelor of Arts in Computer Science and
             History at the small private liberal arts institution of St. Olaf
             College.
           </p>
+          <img
+            class="col-span-2 row-start-4 mt-4 h-auto w-full max-w-[280px] border-4 border-rule desktop:col-span-1 desktop:col-start-2 desktop:row-start-1 desktop:row-span-3 desktop:mt-0 desktop:w-44 lg:w-64"
+            src="./journey-2022.webp" alt="Victory at high school graduation, holding flowers and a diploma" width="490" height="612" loading="lazy" />
         </li>
       </ol>
     </section>
     <section class="mx-auto w-full max-w-[672px] border-t border-rule pt-12 pb-16 max-desktop:pt-10 max-desktop:pb-12"
       id="projects">
       <h2 class="font-display text-[38px] font-medium text-accent max-desktop:text-[34px]"
-        id="projects-title">Selected projects</h2>
+        id="projects-title">Some projects...</h2>
       <article
-        class="mt-4 border-b border-rule bg-panel p-[22px]">
-        <div class="flex items-baseline gap-4">
-          <h3 class="text-[18px] font-medium">Vexillologists.com</h3>
-        </div>
-        <p class="mt-[10px] text-sm text-muted">
-          A place to learn flags, explore the world, and play fun, easygoing
-          daily challenges ⛳️
-        </p>
-        <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-xs">
-          <a class="inline-flex min-h-8 items-center" href="https://vexillologists.com" target="_blank">visit project
-            ↗</a>
+        class="mt-4 border-b border-rule bg-panel p-[22px] flex items-center gap-[18px] desktop:gap-6">
+        <img class="h-14 w-14 shrink-0 object-contain desktop:h-20 desktop:w-20" src="./vexillologists-icon.png" alt="" width="80" height="80" loading="lazy" />
+        <div class="min-w-0 flex-1">
+          <div class="flex items-baseline gap-4">
+            <h3 class="text-[18px] font-medium">Vexillologists.com</h3>
+          </div>
+          <p class="mt-[10px] text-sm text-muted">
+            A place to learn flags, explore the world, and play fun, easygoing
+            daily challenges ⛳️
+          </p>
+          <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://vexillologists.com" target="_blank">visit project
+              ↗</a>
+          </div>
         </div>
       </article>
       <article
-        class="mt-4 border-b border-rule bg-panel p-[22px]">
-        <div class="flex items-baseline gap-4">
-          <h3 class="text-[18px] font-medium">BloomMates</h3>
-        </div>
-        <p class="mt-[10px] text-sm text-muted">
-          People's Choice Award at Ole Cup 2025; A mental health and
-          social connections app centered around giving flowers 🌸
-        </p>
-        <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-xs">
-          <a class="inline-flex min-h-8 items-center" href="https://linktr.ee/bloommates" target="_blank">visit project
-            ↗</a>
-        </div>
-      </article>
-      <article
-        class="mt-4 border-b border-rule bg-panel p-[22px]">
-        <div class="flex items-baseline gap-4">
-          <h3 class="text-[18px] font-medium">Ismi</h3>
-        </div>
-        <p class="mt-[10px] text-sm text-muted">
-          An Arabic learning app built around practical conversations,
-          courses, and a 15-minute daily study plan 🗣️
-        </p>
-        <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-xs">
-          <a class="inline-flex min-h-8 items-center" href="https://ismi-arabic.vercel.app" target="_blank">visit
-            project ↗</a>
+        class="mt-4 border-b border-rule bg-panel p-[22px] flex items-center gap-[18px] desktop:gap-6">
+        <img class="h-14 w-14 shrink-0 object-contain desktop:h-20 desktop:w-20" src="./bloommates.svg" alt="" width="80" height="80" loading="lazy" />
+        <div class="min-w-0 flex-1">
+          <div class="flex items-baseline gap-4">
+            <h3 class="text-[18px] font-medium">BloomMates</h3>
+          </div>
+          <p class="mt-[10px] text-sm text-muted">
+            People's Choice Award at Ole Cup 2025; A mental health and
+            social connections app centered around giving flowers 🌸
+          </p>
+          <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://linktr.ee/bloommates" target="_blank">visit project
+              ↗</a>
+          </div>
         </div>
       </article>
       <article
-        class="mt-4 border-b border-rule bg-panel p-[22px]">
-        <div class="flex items-baseline gap-4">
-          <h3 class="text-[18px] font-medium">omnom AI</h3>
-        </div>
-        <p class="mt-[10px] text-sm text-muted">
-          An AI-assisted food diary that turns natural-language or voice meal
-          descriptions into macro tracking with exportable data 🍽️
-        </p>
-        <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-xs">
-          <a class="inline-flex min-h-8 items-center" href="https://omnom-lake.vercel.app/" target="_blank">visit
-            project ↗</a>
+        class="mt-4 border-b border-rule bg-panel p-[22px] flex items-center gap-[18px] desktop:gap-6">
+        <img class="h-14 w-14 shrink-0 object-contain desktop:h-20 desktop:w-20" src="./ismi-icon.svg" alt="" width="80" height="80" loading="lazy" />
+        <div class="min-w-0 flex-1">
+          <div class="flex items-baseline gap-4">
+            <h3 class="text-[18px] font-medium">Ismi</h3>
+          </div>
+          <p class="mt-[10px] text-sm text-muted">
+            An Arabic learning app built around practical conversations,
+            courses, and a 15-minute daily study plan 🗣️
+          </p>
+          <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://ismi-arabic.vercel.app" target="_blank">visit
+              project ↗</a>
+          </div>
         </div>
       </article>
-      <a class="mt-6 inline-block text-[14px]" href="projects.html">all 14 projects →</a>
+      <article
+        class="mt-4 border-b border-rule bg-panel p-[22px] flex items-center gap-[18px] desktop:gap-6">
+        <img class="h-14 w-14 shrink-0 object-contain desktop:h-20 desktop:w-20" src="./macofu-icon.svg" alt="" width="80" height="80" loading="lazy" />
+        <div class="min-w-0 flex-1">
+          <div class="flex items-baseline gap-4">
+            <h3 class="text-[18px] font-medium">Macofu</h3>
+          </div>
+          <p class="mt-[10px] text-sm text-muted">Learn how software fits together by playing through the stack, one module at a time 🧩</p>
+          <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://macofu.fly.dev/modules.html" target="_blank">visit
+              project ↗</a>
+          </div>
+        </div>
+      </article>
+      <article
+        class="mt-4 border-b border-rule bg-panel p-[22px] flex items-center gap-[18px] desktop:gap-6">
+        <img class="h-14 w-14 shrink-0 object-contain desktop:h-20 desktop:w-20" src="./omnom-icon.svg" alt="" width="80" height="80" loading="lazy" />
+        <div class="min-w-0 flex-1">
+          <div class="flex items-baseline gap-4">
+            <h3 class="text-[18px] font-medium">omnom AI</h3>
+          </div>
+          <p class="mt-[10px] text-sm text-muted">
+            An AI-assisted food diary that turns natural-language or voice meal
+            descriptions into macro tracking with exportable data 🍽️
+          </p>
+          <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://omnom-lake.vercel.app/" target="_blank">visit
+              project ↗</a>
+          </div>
+        </div>
+      </article>
+      <a class="mt-6 inline-block text-[14px]" href="projects.html">all 15 projects →</a>
     </section>
   </main>
   <footer
@@ -325,7 +370,7 @@
         ↗</a>
       <a class="inline-flex min-h-8 items-center text-muted" href="https://www.linkedin.com/in/victory-ma-724942256/"
         target="_blank">linkedin ↗</a>
-      <a class="inline-flex min-h-8 items-center text-muted" href="contact.html">get in touch</a>
+      <a class="inline-flex min-h-8 items-center text-muted" href="contact.html">contact</a>
     </div>
   </footer>
 </body>

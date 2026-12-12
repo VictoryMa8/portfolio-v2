@@ -62,7 +62,29 @@
   --font-display: 'EB Garamond', Georgia, serif;
   --font-mono: 'IBM Plex Mono', monospace;
 }
-@theme { --breakpoint-desktop: 701px; }
+/* inline so var(--delay) resolves on each element, e.g. [--delay:0.4s] */
+@theme inline {
+  --animate-slide-in-right: slide-in-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+  --animate-fade-in: fade-in 1.6s ease-out var(--delay, 0s) both;
+}
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+@theme {
+  --breakpoint-desktop: 701px;
+  --animate-hero-in: hero-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slide-in-right {
+    from { opacity: 0; transform: translateX(32px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
 @layer base {
   :root {
     color-scheme: dark;
@@ -74,7 +96,39 @@
     --bg:#f5f5e9; --text:#21382a; --muted:#526451; --accent:#2b6a3c;
     --border:#bccbb6; --focus:#2b6a3c; --panel:#e2ecd7; --gold:#76601f; --coral:#974837;
   }
-  a { color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; overflow-wrap:anywhere; }
+  a { color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; overflow-wrap:anywhere; transition:color 150ms ease; }
   a:focus-visible, button:focus-visible { outline:2px solid var(--focus); outline-offset:6px; }
   button { cursor:pointer; }
+}
+
+/* Scroll-built timeline: script.js adds .timeline-armed (skipped for reduced motion / no JS).
+   Unlayered on purpose so it overrides the border-accent utility. */
+.timeline-armed { border-left-color: var(--border); }
+.timeline-armed::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -1px; width: 1px;
+  background: var(--accent); transform-origin: top;
+  transform: scaleY(var(--timeline-progress, 0));
+}
+.timeline-armed > li {
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.timeline-armed > li:not(.is-revealed) { opacity: 0; transform: translateY(20px); }
+@media print {
+  .timeline-armed { border-left-color: var(--accent); }
+  .timeline-armed::before { display: none; }
+  .timeline-armed > li { opacity: 1; transform: none; }
+}
+
+/* Every link turns gold on hover. Unlayered so it beats text-* color utilities;
+   links that set their own hover:text-* color (e.g. the hero card) keep theirs. */
+a:not([class*="hover:text-"]):hover { color: var(--gold); }
+
+/* Scroll reveal for card lists (projects, essays, blog): script.js adds .reveal-armed
+   to [data-reveal] (skipped for reduced motion / no JS). Matches the timeline's motion. */
+.reveal-armed > article {
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-armed > article:not(.is-revealed) { opacity: 0; transform: translateY(20px); }
+@media print {
+  .reveal-armed > article { opacity: 1; transform: none; }
 }
