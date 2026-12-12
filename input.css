@@ -10,42 +10,42 @@
 /* Shared palette and font definitions; page layouts live in the HTML. */
 @font-face {
   font-family: 'EB Garamond';
-  src: url('assets/fonts/eb-garamond.ttf') format('truetype');
+  src: url('assets/fonts/eb-garamond.woff2') format('woff2');
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'IBM Plex Mono';
-  src: url('assets/fonts/IBMPlexMono-Regular.ttf') format('truetype');
+  src: url('assets/fonts/IBMPlexMono-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'IBM Plex Mono';
-  src: url('assets/fonts/IBMPlexMono-Medium.ttf') format('truetype');
+  src: url('assets/fonts/IBMPlexMono-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'IBM Plex Mono';
-  src: url('assets/fonts/IBMPlexMono-Italic.ttf') format('truetype');
+  src: url('assets/fonts/IBMPlexMono-Italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'IBM Plex Mono';
-  src: url('assets/fonts/IBMPlexMono-Bold.ttf') format('truetype');
+  src: url('assets/fonts/IBMPlexMono-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'IBM Plex Mono';
-  src: url('assets/fonts/IBMPlexMono-BoldItalic.ttf') format('truetype');
+  src: url('assets/fonts/IBMPlexMono-BoldItalic.woff2') format('woff2');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -54,6 +54,7 @@
   --color-canvas: var(--bg);
   --color-ink: var(--text);
   --color-muted: var(--muted);
+  --color-prose: var(--prose);
   --color-accent: var(--accent);
   --color-rule: var(--border);
   --color-panel: var(--panel);
@@ -88,17 +89,31 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --bg:#0b120f; --text:#eeeede; --muted:#aeb9ac; --accent:#96dca0;
-    --border:#344a3b; --focus:#b1e5a9; --panel:#13291d; --gold:#e5c783; --coral:#f0968c;
+    /* Softer extremes than pure black/white to cut glare; --prose sits between text and muted. */
+    --bg:#101915; --text:#e6e6d8; --prose:#d2d9cc; --muted:#aab5a8; --accent:#a3d0a9;
+    --border:#354b3c; --focus:#b1e5a9; --panel:#16291f; --gold:#e2c88e; --coral:#ec9c93;
   }
   :root[data-theme='light'] {
     color-scheme: light;
-    --bg:#f5f5e9; --text:#21382a; --muted:#526451; --accent:#2b6a3c;
+    --bg:#f5f5e9; --text:#21382a; --prose:#2c4334; --muted:#526451; --accent:#2b6a3c;
     --border:#bccbb6; --focus:#2b6a3c; --panel:#e2ecd7; --gold:#76601f; --coral:#974837;
   }
   a { color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; overflow-wrap:anywhere; transition:color 150ms ease; }
   a:focus-visible, button:focus-visible { outline:2px solid var(--focus); outline-offset:6px; }
   button { cursor:pointer; }
+  /* Light-on-dark text renders heavy with subpixel smoothing on macOS. */
+  :root:not([data-theme='light']) body { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+}
+
+/* Long-form paragraphs (journey, blog posts, about): a serif at reading size with
+   generous leading; mono stays for the UI, labels and short card blurbs. */
+@utility prose-copy {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--prose);
+  font-weight: 400;
+  [data-theme='dark'] & { font-weight: 450; }
 }
 
 /* Scroll-built timeline: script.js adds .timeline-armed (skipped for reduced motion / no JS).

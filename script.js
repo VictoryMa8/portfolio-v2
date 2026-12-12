@@ -19,22 +19,35 @@
     }
   }
 
-  let theme = readSaved() || 'dark';
+  // No saved choice: follow the system setting, and keep following it if it changes.
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+  const systemTheme = () => (systemLight.matches ? 'light' : 'dark');
+  let theme = readSaved() || systemTheme();
   root.dataset.theme = theme;
+
+  function render(button) {
+    const dark = theme === 'dark';
+    root.dataset.theme = theme;
+    if (!button) return;
+    // The glyph and word are visual only; the label says what a press does.
+    button.innerHTML = `<span aria-hidden="true">${dark ? '☼' : '☾'}</span><span aria-hidden="true">${dark ? 'light' : 'dark'}</span>`;
+    button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  systemLight.addEventListener('change', () => {
+    if (readSaved()) return;
+    theme = systemTheme();
+    render(document.getElementById('theme-toggle'));
+  });
 
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.getElementById('theme-toggle');
     if (!button) return;
-    function update() {
-      const dark = theme === 'dark';
-      root.dataset.theme = theme;
-      button.innerHTML = `<span>${dark ? '☼' : '☾'}</span><span>${dark ? 'light' : 'dark'}</span>`;
-    }
-    update();
+    render(button);
     button.addEventListener('click', () => {
       theme = theme === 'dark' ? 'light' : 'dark';
       save(theme);
-      update();
+      render(button);
     });
   });
 
@@ -42,12 +55,7 @@
   window.addEventListener('storage', (e) => {
     if (e.key === STORAGE_KEY && (e.newValue === 'light' || e.newValue === 'dark')) {
       theme = e.newValue;
-      root.dataset.theme = theme;
-      const button = document.getElementById('theme-toggle');
-      if (button) {
-        const dark = theme === 'dark';
-        button.innerHTML = `<span>${dark ? '☼' : '☾'}</span><span>${dark ? 'light' : 'dark'}</span>`;
-      }
+      render(document.getElementById('theme-toggle'));
     }
   });
 })();

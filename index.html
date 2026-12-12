@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Victory Ma · Software Engineer</title>
+  <title>Victory Ma</title>
   <meta name="description" content="Victory Ma is a Jr. Software Engineer at Najaxa Software with a B.A. in Computer Science and History from St. Olaf College. Projects, essays, blog, and contact info." />
   <link rel="canonical" href="https://victory-ma.com/" />
   <meta property="og:type" content="website" />
@@ -49,13 +49,14 @@
 </head>
 
 <body class="overflow-x-clip bg-canvas font-mono text-[16px] text-ink">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-canvas focus:px-4 focus:py-3 focus:text-ink">skip to content</a>
   <header
     class="mx-auto w-full px-6 flex max-w-[820px] flex-wrap items-center gap-x-6 gap-y-4 pt-[34px] max-desktop:gap-2 max-desktop:pt-[22px] print:hidden">
     <a class="whitespace-nowrap text-base text-ink no-underline hover:underline"
       href="index.html">Victory Ma</a>
-    <nav
+    <nav aria-label="Main"
       class="ml-auto flex flex-wrap items-center gap-x-[14px] text-[14px] max-desktop:ml-0 max-desktop:w-full">
-      <a class="inline-flex min-h-12 items-center text-ink decoration-accent" href="index.html">home</a>
+      <a class="inline-flex min-h-12 items-center text-ink decoration-accent" aria-current="page" href="index.html">home</a>
       <a class="inline-flex min-h-12 items-center text-muted no-underline hover:underline"
         href="projects.html">projects</a>
       <a class="inline-flex min-h-12 items-center text-muted no-underline hover:underline" href="blog.html">blog</a>
@@ -76,11 +77,17 @@
         class="flex w-full flex-col items-center gap-6 desktop:flex-row desktop:justify-center desktop:gap-8 lg:gap-10">
         <div
           class="motion-safe:animate-hero-in relative isolate flex w-[min(calc(100%-10px),600px)] desktop:w-auto desktop:max-w-[740px] desktop:flex-1 items-center gap-6 border border-[#86b87d] bg-[#215436] p-[30px] lg:p-10 text-[#f4f5df] after:absolute after:inset-[10px_-10px_-10px_10px] after:-z-2 after:border after:border-gold after:content-[''] before:absolute before:inset-0 before:-z-1 before:bg-[#215436] before:content-[''] max-desktop:flex-col max-desktop:items-start max-desktop:gap-4 max-desktop:p-6">
-          <img
-            class="h-[200px] w-[120px] lg:h-[250px] lg:w-[150px] shrink-0 border border-[#b9d296] object-cover max-desktop:h-[180px] max-desktop:w-[140px]"
-            src="./me-360.webp" srcset="./me-240.webp 240w, ./me-360.webp 360w, ./me-480.webp 480w"
-            sizes="(min-width: 1024px) 180px, 144px" width="360" height="504" fetchpriority="high"
-            alt="Victory Ma" />
+          <!-- Mobile: the photo and the rose share a row; on desktop this wrapper drops out of the layout
+               (display: contents) and the rose moves to the octagon beside the card. -->
+          <div class="flex w-full items-center gap-4 desktop:contents">
+            <img
+              class="h-[200px] w-[120px] lg:h-[250px] lg:w-[150px] shrink-0 border border-[#b9d296] object-cover max-desktop:h-[180px] max-desktop:w-[140px]"
+              src="./me-360.webp" srcset="./me-240.webp 240w, ./me-360.webp 360w, ./me-480.webp 480w"
+              sizes="(min-width: 1024px) 180px, 144px" width="360" height="504" fetchpriority="high"
+              alt="Victory Ma" />
+            <img class="motion-safe:animate-fade-in [--delay:0.2s] h-[180px] min-w-0 flex-1 object-contain brightness-135 saturate-130 contrast-115 desktop:hidden"
+              src="assets/ascii-rose.svg" alt="ASCII rose with red petals and green leaves" />
+          </div>
           <div class="min-w-0">
             <h1
               class="mb-2 font-display text-4xl lg:text-[46px] font-medium max-desktop:text-[34px]"
@@ -88,7 +95,7 @@
             <p class="text-sm lg:text-base">
               Jr. Software Engineer at<br />
               <a class="text-[#e3edb8] transition-colors hover:text-[#e5c783]" href="https://najaxasoftware.com" target="_blank">Najaxa
-                Software ↗</a>
+                Software&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
             </p>
             <p class="mt-4 text-[#d0e5c8] text-sm lg:text-base">
               B.A. in Computer Science & History<br />St. Olaf College '26
@@ -96,16 +103,25 @@
             <div class="flex flex-wrap gap-y-2 text-[14px] mt-[14px] gap-x-[14px]">
               <a class="inline-flex min-h-8 items-center text-[#e3edb8] transition-colors hover:text-[#e5c783]" href="projects.html">projects</a>
               <a class="inline-flex min-h-8 items-center text-[#e3edb8] transition-colors hover:text-[#e5c783]" href="https://github.com/VictoryMa8"
-                target="_blank">github ↗</a>
+                target="_blank">github&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
               <a class="inline-flex min-h-8 items-center text-[#e3edb8] transition-colors hover:text-[#e5c783]"
-                href="https://www.linkedin.com/in/victory-ma-724942256/" target="_blank">linkedin ↗</a>
+                href="https://www.linkedin.com/in/victory-ma-724942256/" target="_blank">linkedin&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
               <a class="inline-flex min-h-8 items-center text-[#e3edb8] transition-colors hover:text-[#e5c783]" href="./vma-resume-dec-6.pdf"
-                target="_blank">resume ↗</a>
+                target="_blank">resume&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
             </div>
           </div>
         </div>
-        <div class="motion-safe:animate-fade-in [--delay:0.2s] w-[220px] shrink-0 max-desktop:mt-8 desktop:w-[clamp(160px,28vw,360px)]">
-          <img class="w-full" src="assets/ascii-rose.svg" alt="ASCII rose with red petals and green leaves" />
+        <!-- Desktop only (mobile shows the rose inside the card). This box stretches to the hero card's height;
+             from lg up it is as wide as the card is tall (332px), so the square octagon matches the card. Below lg
+             the octagon shrinks to the box's width rather than overlapping the card. The rose scales with the
+             octagon, the same in both themes. -->
+        <div class="motion-safe:animate-fade-in [--delay:0.2s] relative isolate hidden shrink-0 desktop:block desktop:w-[clamp(160px,28vw,360px)] desktop:self-stretch lg:w-[332px]">
+          <!-- Light mode: octagon plate; the gold outline echoes the hero card's offset frame. -->
+          <svg class="pointer-events-none absolute inset-0 -z-1 hidden h-full w-full overflow-visible light:block" viewBox="0 0 100 100" aria-hidden="true">
+            <polygon points="29.3,0 70.7,0 100,29.3 100,70.7 70.7,100 29.3,100 0,70.7 0,29.3" transform="translate(3 3)" fill="none" stroke="var(--gold)" stroke-width="1" vector-effect="non-scaling-stroke" />
+            <polygon points="29.3,0 70.7,0 100,29.3 100,70.7 70.7,100 29.3,100 0,70.7 0,29.3" fill="#215436" stroke="#86b87d" stroke-width="1" vector-effect="non-scaling-stroke" />
+          </svg>
+          <img class="absolute inset-0 m-auto h-[85%] w-[85%] object-contain brightness-135 saturate-130 contrast-115" src="assets/ascii-rose.svg" alt="ASCII rose with red petals and green leaves" />
         </div>
       </div>
       <ul class="mt-14 flex flex-wrap justify-center gap-x-[22px] gap-y-4 max-desktop:gap-x-4">
@@ -143,9 +159,9 @@
           <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             <a class="no-underline hover:underline" href="https://najaxasoftware.com" target="_blank">Jr. Software
               Engineer
-            </a>
+            <span class="sr-only"> (opens in new tab)</span></a>
           </h3>
-          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 prose-copy">
             In July, I started working as a Junior Software Engineer for
             Najaxa Software. There, I've been supporting the development
             of the team's flagship staffing solution named Najaxa Middle
@@ -167,19 +183,19 @@
           <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             <a class="no-underline hover:underline" href="https://www.projectfriendshipmentoring.org/"
               target="_blank">App Developer,
-            </a>
+            <span class="sr-only"> (opens in new tab)</span></a>
             Teaching Assistant, & Graduate
           </h3>
-          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 prose-copy">
             During my last year of college, I worked as an App Developer for
-            <a href="https://www.projectfriendshipmentoring.org/" target="_blank">Project Friendship</a>, a local
+            <a href="https://www.projectfriendshipmentoring.org/" target="_blank">Project Friendship<span class="sr-only"> (opens in new tab)</span></a>, a local
             non-profit organization. There, I sharpened my backend
-            and cloud infrastructure skills. I also completed course on
+            and cloud infrastructure skills. I also completed a course on
             Quantum Computing while serving as a Teaching Assistant for a
             senior-level algorithms course. After that, I was a Machine
             Learning and "All Around" Teaching Assistant for the
-            department. I also spent the year as a research follow for the
-            <a href="https://wp.stolaf.edu/cir/" target="_blank">Center for Interdisciplinary Research</a>. I also got
+            department. I also spent the year as a research fellow for the
+            <a href="https://wp.stolaf.edu/cir/" target="_blank">Center for Interdisciplinary Research<span class="sr-only"> (opens in new tab)</span></a>. I also got
             inducted into the national honors society for
             history, Phi Alpha Theta. Finally, I graduated Magna Cum Laude
             from St. Olaf College with a Bachelor of Arts in Computer Science
@@ -195,19 +211,19 @@
           <time class="col-start-1 row-start-1 text-[18px] text-muted">2025</time>
           <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             <a class="no-underline hover:underline" href="https://wp.stolaf.edu/pipercenter/ole-cup/"
-              target="_blank">Ole Cup Success</a>
+              target="_blank">Ole Cup Success<span class="sr-only"> (opens in new tab)</span></a>
             & Started
             <a class="no-underline hover:underline"
               href="https://www.linkedin.com/posts/victory-ma-724942256_im-excited-to-announce-that-ill-be-joining-activity-7320237655403741185-f_WR?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAD8koYwB3nEPEmVlPmMq4FWCpzJ87lK0gMw"
-              target="_blank">Software Engineer Internship</a>
+              target="_blank">Software Engineer Internship<span class="sr-only"> (opens in new tab)</span></a>
           </h3>
-          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 prose-copy">
             In the spring, I completed courses on data science, statistical
             learning, and machine learning. My team also won the People's
             Choice Award at St. Olaf College's Ole Cup 2025! I helped
             design, develop, and market an app called BloomMates, you can find
             more information about it
-            <a href="https://thebloommates.com" target="_blank">here</a>. I also served as a teaching assistant for the
+            <a href="https://thebloommates.com" target="_blank">here<span class="sr-only"> (opens in new tab)</span></a>. I also served as a teaching assistant for the
             computer science
             department. In the summer, I worked at GCS Geospatial as a
             Software Engineer intern and continued working on personal
@@ -223,9 +239,9 @@
           <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             Worked for the
             <a class="no-underline hover:underline" href="https://wp.stolaf.edu/mscs" target="_blank">MSCS
-              Department</a>
+              Department<span class="sr-only"> (opens in new tab)</span></a>
           </h3>
-          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 prose-copy">
             I worked under a professor teaching an introductory statistics
             course, and continued completing personal projects and
             certifications. I completed courses on ethics in software design,
@@ -242,9 +258,9 @@
             Worked Toward & Received
             <a class="no-underline hover:underline"
               href="https://www.linkedin.com/in/victory-ma-724942256/details/certifications/"
-              target="_blank">Certifications</a>
+              target="_blank">Certifications<span class="sr-only"> (opens in new tab)</span></a>
           </h3>
-          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 prose-copy">
             Outside of class, I worked towards completing various projects and
             certifications, mostly pertaining to frontend and backend web
             development. I also completed courses on data structures in C++
@@ -259,9 +275,9 @@
           <time class="col-start-1 row-start-1 text-[18px] text-muted">2022</time>
           <h3 class="col-start-1 row-start-2 text-[18px] font-medium mt-[6px] mb-4">
             Enrolled at
-            <a class="no-underline hover:underline" href="https://wp.stolaf.edu" target="_blank">St. Olaf College</a>
+            <a class="no-underline hover:underline" href="https://wp.stolaf.edu" target="_blank">St. Olaf College<span class="sr-only"> (opens in new tab)</span></a>
           </h3>
-          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 text-sm text-muted">
+          <p class="col-start-1 row-start-3 col-span-2 desktop:col-span-1 prose-copy">
             After much deliberation, I decided to take myself to Northfield,
             Minnesota and pursue a Bachelor of Arts in Computer Science and
             History at the small private liberal arts institution of St. Olaf
@@ -284,13 +300,12 @@
           <div class="flex items-baseline gap-4">
             <h3 class="text-[18px] font-medium">Vexillologists.com</h3>
           </div>
-          <p class="mt-[10px] text-sm text-muted">
+          <p class="mt-[10px] text-sm leading-relaxed text-prose">
             A place to learn flags, explore the world, and play fun, easygoing
             daily challenges ⛳️
           </p>
           <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://vexillologists.com" target="_blank">visit project
-              ↗</a>
+            <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://vexillologists.com" target="_blank">visit project&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
           </div>
         </div>
       </article>
@@ -301,13 +316,12 @@
           <div class="flex items-baseline gap-4">
             <h3 class="text-[18px] font-medium">BloomMates</h3>
           </div>
-          <p class="mt-[10px] text-sm text-muted">
+          <p class="mt-[10px] text-sm leading-relaxed text-prose">
             People's Choice Award at Ole Cup 2025; A mental health and
             social connections app centered around giving flowers 🌸
           </p>
           <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://linktr.ee/bloommates" target="_blank">visit project
-              ↗</a>
+            <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://linktr.ee/bloommates" target="_blank">visit project&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
           </div>
         </div>
       </article>
@@ -318,13 +332,13 @@
           <div class="flex items-baseline gap-4">
             <h3 class="text-[18px] font-medium">Ismi</h3>
           </div>
-          <p class="mt-[10px] text-sm text-muted">
+          <p class="mt-[10px] text-sm leading-relaxed text-prose">
             A multilingual learning app built around practical conversations,
             courses, and a 15-minute daily study plan 🗣️
           </p>
           <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://ismi-arabic.vercel.app" target="_blank">visit
-              project ↗</a>
+              project&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
           </div>
         </div>
       </article>
@@ -335,10 +349,10 @@
           <div class="flex items-baseline gap-4">
             <h3 class="text-[18px] font-medium">Macofu</h3>
           </div>
-          <p class="mt-[10px] text-sm text-muted">Learn how software fits together by playing through the stack, one module at a time 🧩</p>
+          <p class="mt-[10px] text-sm leading-relaxed text-prose">Learn how software fits together by playing through the stack, one module at a time 🧩</p>
           <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://macofu.fly.dev" target="_blank">visit
-              project ↗</a>
+              project&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
           </div>
         </div>
       </article>
@@ -349,13 +363,13 @@
           <div class="flex items-baseline gap-4">
             <h3 class="text-[18px] font-medium">omnom AI</h3>
           </div>
-          <p class="mt-[10px] text-sm text-muted">
+          <p class="mt-[10px] text-sm leading-relaxed text-prose">
             An AI-assisted food diary that turns natural-language or voice meal
             descriptions into macro tracking with exportable data 🍽️
           </p>
           <div class="mt-[14px] flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <a class="inline-flex min-h-8 items-center transition-colors hover:text-gold" href="https://omnom-lake.vercel.app/" target="_blank">visit
-              project ↗</a>
+              project&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
           </div>
         </div>
       </article>
@@ -366,10 +380,9 @@
     class="mx-auto w-full max-w-[720px] px-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-8 pb-10 text-[12px] text-muted print:hidden">
     <span>Victory Ma · 2026</span>
     <div class="flex flex-wrap gap-x-[18px] gap-y-2 text-[14px]">
-      <a class="inline-flex min-h-8 items-center text-muted" href="https://github.com/VictoryMa8" target="_blank">github
-        ↗</a>
+      <a class="inline-flex min-h-8 items-center text-muted" href="https://github.com/VictoryMa8" target="_blank">github&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       <a class="inline-flex min-h-8 items-center text-muted" href="https://www.linkedin.com/in/victory-ma-724942256/"
-        target="_blank">linkedin ↗</a>
+        target="_blank">linkedin&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
       <a class="inline-flex min-h-8 items-center text-muted" href="contact.html">contact</a>
     </div>
   </footer>

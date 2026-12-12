@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page not found · Victory Ma</title>
+    <title>Victory Ma</title>
     <meta name="robots" content="noindex" />
     <!-- Root-relative paths: GitHub Pages serves this page at any missing URL, including nested ones. -->
     <link rel="stylesheet" href="/output.css" />
@@ -16,11 +16,12 @@
 </head>
 
 <body class="bg-canvas font-mono text-[16px] text-ink">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-canvas focus:px-4 focus:py-3 focus:text-ink">skip to content</a>
     <header
         class="mx-auto w-full px-6 flex max-w-[820px] flex-wrap items-center gap-x-6 gap-y-4 pt-[34px] max-desktop:gap-2 max-desktop:pt-[22px] print:hidden">
         <a class="whitespace-nowrap text-base text-ink no-underline hover:underline"
             href="/index.html">Victory Ma</a>
-        <nav
+        <nav aria-label="Main"
             class="ml-auto flex flex-wrap items-center gap-x-[14px] text-[14px] max-desktop:ml-0 max-desktop:w-full">
             <a class="inline-flex min-h-12 items-center text-muted no-underline hover:underline"
                 href="/index.html">home</a>
@@ -55,8 +56,8 @@
         <span>Victory Ma · 2026</span>
         <div class="flex flex-wrap gap-x-[18px] gap-y-2 text-[14px]"><a
                 class="inline-flex min-h-8 items-center text-muted" href="https://github.com/VictoryMa8"
-                target="_blank">github ↗</a><a class="inline-flex min-h-8 items-center text-muted"
-                href="https://www.linkedin.com/in/victory-ma-724942256/" target="_blank">linkedin ↗</a>
+                target="_blank">github&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a><a class="inline-flex min-h-8 items-center text-muted"
+                href="https://www.linkedin.com/in/victory-ma-724942256/" target="_blank">linkedin&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
             <a class="inline-flex min-h-8 items-center text-muted" href="/contact.html">contact</a>
         </div>
     </footer>
