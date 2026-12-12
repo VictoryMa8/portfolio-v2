@@ -65,7 +65,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function update() {
     const rect = list.getBoundingClientRect();
     const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    const tip = atBottom ? Infinity : window.innerHeight * TIP - rect.top;
+    // The first entry is always drawn, so the timeline shows something before any scrolling.
+    const first = items[0] ? items[0].offsetTop + items[0].offsetHeight : 0;
+    const tip = atBottom ? Infinity : Math.max(window.innerHeight * TIP - rect.top, first);
     const progress = Math.min(Math.max(tip / rect.height, 0), 1);
     list.style.setProperty('--timeline-progress', progress);
     for (const item of items) {
@@ -110,4 +112,29 @@ document.addEventListener('DOMContentLoaded', () => {
     list.classList.add('reveal-armed');
     cards.forEach((card) => observer.observe(card));
   }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('[data-essay-card]');
+  if (!cards.length) return;
+  const desktop = window.matchMedia('(min-width: 701px)');
+
+  function fit() {
+    for (const card of cards) {
+      if (!desktop.matches) {
+        card.style.removeProperty('--essay-img');
+        continue;
+      }
+      for (let pass = 0; pass < 4; pass++) {
+        const size = Math.min(card.offsetHeight, card.clientWidth * 0.45);
+        const current = parseFloat(card.style.getPropertyValue('--essay-img')) || 0;
+        if (Math.abs(size - current) < 1) break;
+        card.style.setProperty('--essay-img', `${size}px`);
+      }
+    }
+  }
+
+  fit();
+  window.addEventListener('resize', fit);
+  document.fonts?.ready.then(fit); // web fonts change line wrapping
 });
