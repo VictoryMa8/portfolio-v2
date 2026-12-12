@@ -5,6 +5,7 @@
 @source "./blog.html";
 @source "./who.html";
 @source "./contact.html";
+@source "./404.html";
 
 /* Shared palette and font definitions; page layouts live in the HTML. */
 @font-face {
