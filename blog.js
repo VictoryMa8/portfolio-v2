@@ -34,8 +34,10 @@
         <div class="blog-dialog-bar">
           <button class="blog-dialog-close" type="button"><span aria-hidden="true">✕</span>close</button>
         </div>
-        <div class="blog-dialog-body"></div>
+        <div class="blog-dialog-body" tabindex="-1" autofocus></div>
       </div>`;
+    // Opening focuses the post itself rather than the close button: no focus ring on the button,
+    // screen readers start at the post, arrow keys scroll it, and Tab still reaches close.
     const body = dialog.querySelector('.blog-dialog-body');
     document.body.append(dialog);
 
